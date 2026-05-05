@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Search, Music, ExternalLink, Filter } from "lucide-react"
+import { Search, Music, Filter } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { GENRES } from "@/types/song"
 
@@ -133,14 +133,6 @@ export default function PublicPage() {
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-              <Music className="h-4 w-4" />
-              <span>
-                {genreFilter === "all" 
-                  ? `${songs.length} 曲登録中` 
-                  : `${filteredSongs.length} / ${songs.length} 曲表示中`}
-              </span>
-            </div>
           </div>
         </div>
       </div>
@@ -218,42 +210,12 @@ export default function PublicPage() {
 
                     {/* Song Info */}
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <h3 className="truncate text-lg font-semibold text-card-foreground">
-                            {song.title}
-                          </h3>
-                          <p className="truncate text-sm text-muted-foreground">
-                            {song.artist}
-                          </p>
-                        </div>
-                        
-                        {/* Accompaniment Links */}
-                        <div className="flex flex-shrink-0 items-center gap-1">
-                          {song.accompanimentUrl1 && (
-                            <a
-                              href={song.accompanimentUrl1}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-primary transition-colors hover:bg-primary/10"
-                              title="伴奏1を開く"
-                            >
-                              <ExternalLink className="h-4 w-4" />
-                            </a>
-                          )}
-                          {song.accompanimentUrl2 && (
-                            <a
-                              href={song.accompanimentUrl2}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-cyan-400 transition-colors hover:bg-cyan-400/10"
-                              title="伴奏2を開く"
-                            >
-                              <ExternalLink className="h-4 w-4" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                      <h3 className="truncate text-lg font-semibold text-card-foreground">
+                        {song.title}
+                      </h3>
+                      <p className="truncate text-sm text-muted-foreground">
+                        {song.artist}
+                      </p>
 
                       <div className="mt-2 flex flex-wrap items-center gap-2">
                         <Badge
@@ -265,11 +227,6 @@ export default function PublicPage() {
                         >
                           {song.genre}
                         </Badge>
-                        {song.notes && (
-                          <span className="text-xs text-muted-foreground">
-                            {song.notes}
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>
